@@ -94,4 +94,4 @@ checksum = "780f1cebed1629e4753a1a38a3c72d30b97ec044f0aef68cb26650a3c5cf363c"
 
 But when publishing, this lock file would need to include metadata for `cargo-10948-ws-lib` as if it was published, like for the `serde` dependency.
 
-We can always set `source` ourselves easily enough. Can we also calculate the necessary checksum? Yes, we can, it's a simple enough SHA hash of the archived file. But that means we would have to package each crate in the inverse order of dependencies.
+We can always set `source` ourselves easily enough (not really, only if we assume crates.io, which we really can't). Can we also calculate the necessary checksum? Yes, we can, it's a simple enough SHA hash of the archived file. But that means we would have to package each crate in the inverse order of dependencies.
