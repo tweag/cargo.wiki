@@ -9,3 +9,13 @@ Our work is in this branch: https://github.com/tweag/cargo/tree/package-workspac
 ```bash
 cargo test package_workspace
 ```
+
+# Solution strategy
+
+Change the packaging procedure to something like this:
+
+1. Determine all intra-workspace path dependencies.
+1. Package each crate using the existing code (without trying to compile/build it).
+1. Unpack all packaged crates in a temporary directory, giving each one a random dir name.
+1. Go through all workspace dependencies from step 1 and fix them up in each crate.
+1. See if this builds.
