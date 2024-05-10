@@ -69,3 +69,27 @@ But why does this not successfully resolve the path dependency?
 Because the path stripping happens quite early in the `tar` function (when calling `prepare_for_publish`). When `build_lock` gets called it has already happened.
 
 We are OK with the path stripping, in order to build up a clean `Cargo.toml` file in the tar archive. We just don't want to try to resolve at this point.
+
+But the lock file seems tricky. How are we going to handle that? When I build the workspace locally, I get a lock file like this:
+
+```toml
+[[package]]
+name = "cargo-10948-ws-app"
+version = "0.1.0"
+dependencies = [
+ "cargo-10948-ws-lib",
+ "serde",
+]
+
+[[package]]
+name = "cargo-10948-ws-lib"
+version = "0.1.0"
+
+[[package]]
+name = "serde"
+version = "1.0.201"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "780f1cebed1629e4753a1a38a3c72d30b97ec044f0aef68cb26650a3c5cf363c"
+```
+
+But when publishing, this lock file would need to include metadata for `cargo-10948-ws-lib` as if it was published, like for the `serde` dependency.
