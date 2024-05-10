@@ -15,7 +15,7 @@ cargo test package_workspace
 Change the packaging procedure to something like this:
 
 1. Determine all intra-workspace path dependencies.
-2. Package each crate using the existing code (without trying to compile/build it).
+2. Package each crate using the existing code (without trying to compile/build it, or otherwise resolve online dependencies).
 3. Unpack all packaged crates in a temporary directory, giving each one a random dir name.
 4. Go through all workspace dependencies from step 1 and fix them up in each crate. Can we do this in-memory?
 5. See if this builds.
