@@ -20,6 +20,23 @@ Change the packaging procedure to something like this:
 4. Go through all workspace dependencies from step 1 and fix them up in each crate. Can we do this in-memory?
 5. See if this builds.
 
+# More details
+
+## Determine all intra-workspace path dependencies
+
+We need to allow for dependencies to other versions of the workspace crates. So we should only care about intra-workspace path dependencies where the dependency version matches the crate version. In other words, a dependency like this would be handled like an external dependency. 
+
+```rust
+crate a:
+[package]
+name = "a"
+version = "0.2.0"
+
+crate b:
+[dependencies]
+a = { version = "0.1.0", path = "../a" }
+```
+
 # Current challenges
 
 Step 2 ends up needing to resolve online packages, even when we set verification to false:
