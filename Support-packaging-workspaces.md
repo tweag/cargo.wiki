@@ -65,3 +65,5 @@ Step 2 ends up needing to resolve online packages, even when we set verification
 ```
 
 But why does this not successfully resolve the path dependency?
+
+Because the path stripping happens quite early in the `tar` function (when calling `prepare_for_publish`). When `build_lock` gets called it has already happened.
