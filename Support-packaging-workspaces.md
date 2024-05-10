@@ -26,13 +26,13 @@ Change the packaging procedure to something like this:
 
 We need to allow for dependencies to other versions of the workspace crates. So we should only care about intra-workspace path dependencies where the dependency version matches the crate version. In other words, a dependency like this would be handled like an external dependency. 
 
-```rust
-crate a:
+```toml
+# crate a:
 [package]
 name = "a"
 version = "0.2.0"
 
-crate b:
+# crate b:
 [dependencies]
 a = { version = "0.1.0", path = "../a" }
 ```
