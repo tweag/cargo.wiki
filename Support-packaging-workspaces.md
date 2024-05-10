@@ -93,3 +93,5 @@ checksum = "780f1cebed1629e4753a1a38a3c72d30b97ec044f0aef68cb26650a3c5cf363c"
 ```
 
 But when publishing, this lock file would need to include metadata for `cargo-10948-ws-lib` as if it was published, like for the `serde` dependency.
+
+We can always set `source` ourselves easily enough. Can we also calculate the necessary checksum?
