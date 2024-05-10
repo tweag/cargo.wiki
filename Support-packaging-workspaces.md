@@ -15,7 +15,34 @@ cargo test package_workspace
 Change the packaging procedure to something like this:
 
 1. Determine all intra-workspace path dependencies.
-1. Package each crate using the existing code (without trying to compile/build it).
-1. Unpack all packaged crates in a temporary directory, giving each one a random dir name.
-1. Go through all workspace dependencies from step 1 and fix them up in each crate.
-1. See if this builds.
+2. Package each crate using the existing code (without trying to compile/build it).
+3. Unpack all packaged crates in a temporary directory, giving each one a random dir name.
+4. Go through all workspace dependencies from step 1 and fix them up in each crate.
+5. See if this builds.
+
+# Current challenges
+
+Step 2 ends up needing to resolve online packages, even when we set verification to false:
+
+```
+   3: cargo::core::resolver::errors::activation_error
+             at /Users/tor/projects/work/cargo/src/cargo/core/resolver/errors.rs:307:42
+   4: cargo::core::resolver::activate_deps_loop::{{closure}}
+             at /Users/tor/projects/work/cargo/src/cargo/core/resolver/mod.rs:349:29
+   5: core::result::Result<T,E>::or_else
+             at /rustc/9b00956e56009bab2aa15d7bff10916599e3d6d6/library/core/src/result.rs:1383:23
+   6: cargo::core::resolver::activate_deps_loop
+             at /Users/tor/projects/work/cargo/src/cargo/core/resolver/mod.rs:282:44
+   7: cargo::core::resolver::resolve
+             at /Users/tor/projects/work/cargo/src/cargo/core/resolver/mod.rs:143:13
+   8: cargo::ops::resolve::resolve_with_previous
+             at /Users/tor/projects/work/cargo/src/cargo/ops/resolve.rs:420:24
+   9: cargo::ops::cargo_package::build_lock
+             at /Users/tor/projects/work/cargo/src/cargo/ops/cargo_package.rs:512:27
+  10: cargo::ops::cargo_package::tar
+             at /Users/tor/projects/work/cargo/src/cargo/ops/cargo_package.rs:791:25
+  11: cargo::ops::cargo_package::package_one
+             at /Users/tor/projects/work/cargo/src/cargo/ops/cargo_package.rs:149:29
+  12: cargo::ops::cargo_package::package
+             at /Users/tor/projects/work/cargo/src/cargo/ops/cargo_package.rs:226:22
+```
