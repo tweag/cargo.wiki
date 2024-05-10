@@ -63,3 +63,5 @@ Step 2 ends up needing to resolve online packages, even when we set verification
   12: cargo::ops::cargo_package::package
              at /Users/tor/projects/work/cargo/src/cargo/ops/cargo_package.rs:226:22
 ```
+
+But why does this not successfully resolve the path dependency?
